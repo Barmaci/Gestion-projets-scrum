@@ -2,6 +2,8 @@ package com.ensa.scrum.entity;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
 @Table(name = "user_story")
 public class UserStory {
@@ -16,4 +18,13 @@ public class UserStory {
     private Integer priorite;
 
     private String statut;
+
+    @ManyToOne
+    @JoinColumn(name = "epic_id")
+    private Epic epic;
+
+    @OneToMany(mappedBy = "userStory", fetch = FetchType.LAZY)
+    private List<Task> tasks;
+
+
 }

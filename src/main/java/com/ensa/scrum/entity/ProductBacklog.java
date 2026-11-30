@@ -13,6 +13,10 @@ public class ProductBacklog {
 
     private String nom;
 
+    @OneToOne
+    @JoinColumn(name = "project_id")
+    private Project project;
+
     @OneToMany(mappedBy = "productBacklog", fetch = FetchType.LAZY)
     private List<Epic> epics;
 }

@@ -12,4 +12,8 @@ public class Task {
     private  String titre;
 
     private String description;
+
+    @ManyToOne
+    @JoinColumn(name = "user_story_id")
+    private UserStory userStory;
 }
