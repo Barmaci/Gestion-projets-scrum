@@ -30,7 +30,7 @@ public class ProductBacklogService implements IProductBacklogService {
                 .orElseThrow(() -> new RuntimeException("Project not Found!"));
 
         ProductBacklog backlog = ProductBacklog.builder()
-                .nom(dto.nom())
+                .name(dto.name())
                 .project(project)
                 .build();
 

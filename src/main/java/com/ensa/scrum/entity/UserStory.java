@@ -3,6 +3,7 @@ package com.ensa.scrum.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import com.ensa.scrum.entity.builders.UserStoryBuilder;
 
 import java.util.List;
 
@@ -15,13 +16,13 @@ public class UserStory {
     @GeneratedValue( strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String titre;
+    private String title;
 
     private String description;
 
-    private Integer priorite;
+    private Integer priority;
 
-    private String statut;
+    private String status;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "epic_id")
@@ -38,5 +39,7 @@ public class UserStory {
     @OneToMany(mappedBy = "userStory", fetch = FetchType.LAZY)
     private List<Task> tasks;
 
-
+    public static UserStoryBuilder builder() {
+        return new UserStoryBuilder();
+    }
 }

@@ -9,6 +9,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ProjectService implements IProjectService {
@@ -16,6 +18,15 @@ public class ProjectService implements IProjectService {
     private final ProjectRepository projectRepository;
     private final ProjectMapper mapper;
 
+    public List<ProjectDto> findAll(){
+        List<Project> projects = projectRepository.findAll();
+
+        return projects.stream()
+                .map(mapper::toCreateProjectDto)
+                .toList();
+
+
+    }
 
     @Override
     @Transactional

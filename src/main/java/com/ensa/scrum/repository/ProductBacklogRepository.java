@@ -6,5 +6,5 @@ import org.springframework.data.repository.CrudRepository;
 import java.util.Optional;
 
 public interface ProductBacklogRepository extends CrudRepository<ProductBacklog, Long> {
-    public Optional<ProductBacklog> findByNom(String nom);
+    public Optional<ProductBacklog> findByName(String name);
 }

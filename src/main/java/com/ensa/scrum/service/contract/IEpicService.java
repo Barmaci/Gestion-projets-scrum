@@ -4,5 +4,5 @@ import com.ensa.scrum.dto.epic.CreateEpicDto;
 import com.ensa.scrum.dto.epic.ResponseEpicDto;
 
 public interface IEpicService {
-    public ResponseEpicDto addEpic(Long backlogId, CreateEpicDto dto);
+    public ResponseEpicDto createEpic(Long backlogId, CreateEpicDto dto);
 }

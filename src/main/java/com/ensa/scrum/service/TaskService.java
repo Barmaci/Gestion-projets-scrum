@@ -28,14 +28,12 @@ public class TaskService implements ITaskService {
         UserStory userStory = userStoryRepository.findById(userStoryId)
                 .orElseThrow(() -> new IllegalArgumentException("User story not found"));
 
-        Optional.ofNullable(userStory.getSprintBacklog())
-                .orElseThrow(() -> new IllegalStateException(
-                        "A task can only be created for a user story assigned to a sprint backlog"));
 
-        Task task = new Task();
-        task.setTitre(dto.titre());
-        task.setDescription(dto.description());
-        task.setUserStory(userStory);
+        Task task = Task.builder()
+                .title(dto.title())
+                .description(dto.description())
+                .userStory(userStory)
+                .build();
 
         return mapper.toResponseTaskDto(taskRepository.save(task));
     }

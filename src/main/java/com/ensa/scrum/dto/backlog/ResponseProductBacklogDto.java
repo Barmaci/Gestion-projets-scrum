@@ -1,4 +1,4 @@
 package com.ensa.scrum.dto.backlog;
 
-public record ResponseProductBacklogDto(String nom, String nomProjet) {
+public record ResponseProductBacklogDto(String name, String projectName) {
 }

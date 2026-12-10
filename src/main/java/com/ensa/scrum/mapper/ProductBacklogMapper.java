@@ -7,6 +7,6 @@ import org.mapstruct.Mapping;
 
 @Mapper(componentModel = "spring")
 public interface ProductBacklogMapper {
-    @Mapping(target = "nomProjet", source = "project.name")
+    @Mapping(target = "projectName", source = "project.name")
     ResponseProductBacklogDto toResponseProductBacklogDto(ProductBacklog backlog);
 }

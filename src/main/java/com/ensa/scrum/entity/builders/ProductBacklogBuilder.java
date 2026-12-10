@@ -7,7 +7,7 @@ public class ProductBacklogBuilder {
     private String name;
     private Project project;
 
-    public ProductBacklogBuilder nom( String name ){
+    public ProductBacklogBuilder name(String name){
         this.name = name;
         return this;
     }
@@ -19,7 +19,7 @@ public class ProductBacklogBuilder {
 
     public ProductBacklog build(){
         ProductBacklog backlog = new ProductBacklog();
-        backlog.setNom(name);
+        backlog.setName(name);
         backlog.setProject(project);
         return  backlog;
     }

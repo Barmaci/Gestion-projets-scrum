@@ -29,7 +29,7 @@ public class ProjectServiceTests {
     ProjectService projectService;
 
     @Test
-    void createProject_enregistre_et_retourne_le_dto() {
+    void createProjectSavesAndReturnsDto() {
         ProjectDto dto = new ProjectDto("Boutique");
 
         ProjectDto expected = new ProjectDto("Boutique");

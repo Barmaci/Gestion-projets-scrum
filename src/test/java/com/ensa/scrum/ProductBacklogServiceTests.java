@@ -36,14 +36,15 @@ public class ProductBacklogServiceTests {
     ProductBacklogService service;
 
     @Test
-    void create_BacklogAvecProjetExistantEtDto() {
+    void createBacklogWithExistingProjectAndDto() {
         // Arrange
         Long projectId = 1L;
         CreateProductBacklogDto dto = new CreateProductBacklogDto("Backlog Principal");
 
-        Project project = new Project();
+        Project project = Project.builder()
+                .name("Mon Projet")
+                .build();
         project.setId(projectId);
-        project.setName("Mon Projet");
 
         ResponseProductBacklogDto expected = new ResponseProductBacklogDto("Backlog Principal", "Mon Projet");
 
@@ -58,7 +59,7 @@ public class ProductBacklogServiceTests {
 
         // Assert
         assertNotNull(result);
-        assertEquals("Backlog Principal", result.nom());
-        assertEquals("Mon Projet", result.nomProjet());
+        assertEquals("Backlog Principal", result.name());
+        assertEquals("Mon Projet", result.projectName());
     }
 }

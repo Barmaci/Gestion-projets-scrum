@@ -11,7 +11,7 @@ import java.util.List;
 public class EpicBuilder {
 
     private Long id;
-    private String titre;
+    private String title;
     private String description;
     private ProductBacklog productBacklog;
     private List<UserStory> userStories = new ArrayList<>();
@@ -22,8 +22,8 @@ public class EpicBuilder {
         return this;
     }
 
-    public EpicBuilder titre(String titre) {
-        this.titre = titre;
+    public EpicBuilder title(String title) {
+        this.title = title;
         return this;
     }
 
@@ -45,7 +45,7 @@ public class EpicBuilder {
     public Epic build() {
         Epic epic = new Epic();
         epic.setId(id);
-        epic.setTitre(titre);
+        epic.setTitle(title);
         epic.setDescription(description);
         epic.setProductBacklog(productBacklog);
         epic.setUserStories(userStories);

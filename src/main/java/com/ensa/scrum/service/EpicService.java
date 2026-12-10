@@ -23,13 +23,13 @@ public class EpicService implements IEpicService {
     // Method pour creer un epic et y associer a un product backlog
     @Override
     @Transactional
-    public ResponseEpicDto addEpic(Long backlogId, CreateEpicDto dto){
+    public ResponseEpicDto createEpic(Long backlogId, CreateEpicDto dto){
         ProductBacklog productBacklog = productBacklogRepository
                 .findById(backlogId)
                 .orElseThrow(() -> new RuntimeException("Product backlog Not found!"));
 
         Epic epic = Epic.builder()
-                .titre(dto.titre())
+                .title(dto.title())
                 .description(dto.description())
                 .productBacklog(productBacklog)
                 .build();

@@ -16,7 +16,7 @@ public class ProductBacklog {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String nom;
+    private String name;
 
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "project_id")

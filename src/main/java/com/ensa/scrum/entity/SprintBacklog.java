@@ -3,6 +3,7 @@ package com.ensa.scrum.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import com.ensa.scrum.entity.builders.SprintBacklogBuilder;
 
 import java.util.List;
 
@@ -15,9 +16,12 @@ public class SprintBacklog {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String nom;
+    private String name;
 
     @OneToMany(mappedBy = "sprintBacklog", fetch = FetchType.LAZY)
     private List<UserStory> userStories;
 
+    public static SprintBacklogBuilder builder() {
+        return new SprintBacklogBuilder();
+    }
 }

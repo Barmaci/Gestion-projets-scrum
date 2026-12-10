@@ -16,7 +16,7 @@ public class Epic {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String titre;
+    private String title;
 
     private String description;
 
