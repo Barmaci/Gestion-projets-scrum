@@ -1,0 +1,54 @@
+package com.ensa.scrum.entity.builders;
+
+
+import com.ensa.scrum.entity.Epic;
+import com.ensa.scrum.entity.ProductBacklog;
+import com.ensa.scrum.entity.UserStory;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class EpicBuilder {
+
+    private Long id;
+    private String titre;
+    private String description;
+    private ProductBacklog productBacklog;
+    private List<UserStory> userStories = new ArrayList<>();
+
+
+    public EpicBuilder id(Long id) {
+        this.id = id;
+        return this;
+    }
+
+    public EpicBuilder titre(String titre) {
+        this.titre = titre;
+        return this;
+    }
+
+    public EpicBuilder description(String description) {
+        this.description = description;
+        return this;
+    }
+
+    public EpicBuilder productBacklog(ProductBacklog productBacklog) {
+        this.productBacklog = productBacklog;
+        return this;
+    }
+
+    public EpicBuilder userStories(List<UserStory> userStories) {
+        this.userStories = userStories;
+        return this;
+    }
+
+    public Epic build() {
+        Epic epic = new Epic();
+        epic.setId(id);
+        epic.setTitre(titre);
+        epic.setDescription(description);
+        epic.setProductBacklog(productBacklog);
+        epic.setUserStories(userStories);
+        return epic;
+    }
+}

@@ -1,0 +1,12 @@
+package com.ensa.scrum.mapper;
+
+import com.ensa.scrum.dto.backlog.ResponseProductBacklogDto;
+import com.ensa.scrum.entity.ProductBacklog;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+
+@Mapper(componentModel = "spring")
+public interface ProductBacklogMapper {
+    @Mapping(target = "nomProjet", source = "project.name")
+    ResponseProductBacklogDto toResponseProductBacklogDto(ProductBacklog backlog);
+}

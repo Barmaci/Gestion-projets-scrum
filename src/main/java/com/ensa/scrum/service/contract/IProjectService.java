@@ -1,8 +1,8 @@
 package com.ensa.scrum.service.contract;
 
-import com.ensa.scrum.dto.CreateProjectDto;
+import com.ensa.scrum.dto.project.ProjectDto;
 
 public interface IProjectService {
 
-    public CreateProjectDto createProject(CreateProjectDto createProjectDto);
+    public ProjectDto createProject(ProjectDto projectDto);
 }
