@@ -1,6 +1,7 @@
 package com.ensa.scrum;
 
 import com.ensa.scrum.dto.project.ProjectDto;
+import com.ensa.scrum.dto.project.ResponseProjectDto;
 import com.ensa.scrum.entity.Project;
 import com.ensa.scrum.mapper.ProjectMapper;
 import com.ensa.scrum.repository.ProjectRepository;
@@ -32,13 +33,13 @@ public class ProjectServiceTests {
     void createProjectSavesAndReturnsDto() {
         ProjectDto dto = new ProjectDto("Boutique");
 
-        ProjectDto expected = new ProjectDto("Boutique");
+        ResponseProjectDto expected = new ResponseProjectDto(1L,"Boutique");
 
         when(projectRepository.save(any(Project.class)))
                 .thenAnswer(inv -> inv.getArgument(0));
         when(mapper.toCreateProjectDto(any(Project.class))).thenReturn(expected);
 
-        ProjectDto result = projectService.createProject(dto);
+        ResponseProjectDto result = projectService.createProject(dto);
 
         ArgumentCaptor<Project> captor = ArgumentCaptor.forClass(Project.class);
         verify(projectRepository).save(captor.capture());

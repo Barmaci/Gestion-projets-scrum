@@ -1,12 +1,15 @@
 package com.ensa.scrum.service.contract;
 
 import com.ensa.scrum.dto.project.ProjectDto;
+import com.ensa.scrum.dto.project.ResponseProjectDto;
 
 import java.util.List;
 
 public interface IProjectService {
 
-    public List<ProjectDto> findAll();
+    public List<ResponseProjectDto> findAll();
 
-    public ProjectDto createProject(ProjectDto projectDto);
+    public ResponseProjectDto createProject(ProjectDto projectDto);
+
+    public ResponseProjectDto get(Long projectId);
 }

@@ -39,13 +39,12 @@ public class SprintBacklogService implements ISprintBacklogService {
         UserStory userStory = userStoryRepository.findById(userStoryId)
                 .orElseThrow(() -> new IllegalArgumentException("User story not found"));
 
+        // We don't remove a user story that still has tasks
         Optional.of(taskRepository.existsByUserStoryId(userStoryId))
                 .filter(Boolean.FALSE::equals)
                 .orElseThrow(() -> new IllegalStateException(
                         "A user story with tasks cannot leave its sprint backlog"));
 
-        Optional.ofNullable(userStory.getSprintBacklog())
-                .filter(sprint -> sprint.getId().equals(sprintBacklogId))
-                .ifPresent(sprint -> userStoryRepository.unassignFromSprint(userStoryId));
+        userStoryRepository.unassignFromSprint(userStory.getId());
     }
 }

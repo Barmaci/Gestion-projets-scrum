@@ -20,9 +20,9 @@ public class UserStory {
 
     private String description;
 
-    private Integer priority;
+    private Integer priority; // ??
 
-    private String status;
+    private String status; // ??
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "epic_id")

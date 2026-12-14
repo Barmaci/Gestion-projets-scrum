@@ -12,6 +12,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ProductBacklogService implements IProductBacklogService {
@@ -46,5 +48,12 @@ public class ProductBacklogService implements IProductBacklogService {
                 .orElseThrow(() -> new RuntimeException("Product backlog not Found!"));
 
         return mapper.toResponseProductBacklogDto(backlog);
+    }
+
+    @Override
+    public List<ResponseProductBacklogDto> getAllForProject(Long projectId) {
+        List<ProductBacklog> productBacklogs = productBacklogRepository.findByProjectId(projectId);
+
+        return productBacklogs.stream().map(mapper::toResponseProductBacklogDto).toList();
     }
 }

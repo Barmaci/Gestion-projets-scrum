@@ -19,17 +19,45 @@ public class UserStoryBuilder {
     private SprintBacklog sprintBacklog;
     private List<Task> tasks;
 
-    public UserStoryBuilder title(String title) { this.title = title; return this; }
-    public UserStoryBuilder description(String description) { this.description = description; return this; }
-    public UserStoryBuilder priority(Integer priority) { this.priority = priority; return this; }
-    public UserStoryBuilder status(String status) { this.status = status; return this; }
-    public UserStoryBuilder epic(Optional<Epic> epic) {
-        epic.ifPresent(value -> this.epic = value);
+    public UserStoryBuilder title(String title) {
+        this.title = title;
         return this;
     }
-    public UserStoryBuilder productBacklog(ProductBacklog productBacklog) { this.productBacklog = productBacklog; return this; }
-    public UserStoryBuilder sprintBacklog(SprintBacklog sprintBacklog) { this.sprintBacklog = sprintBacklog; return this; }
-    public UserStoryBuilder tasks(List<Task> tasks) { this.tasks = tasks; return this; }
+
+    public UserStoryBuilder description(String description) {
+        this.description = description;
+        return this;
+    }
+
+    public UserStoryBuilder priority(Integer priority) {
+        this.priority = priority;
+        return this;
+    }
+
+    public UserStoryBuilder status(String status) {
+        this.status = status;
+        return this;
+    }
+
+    public UserStoryBuilder epic(Optional<Epic> epic) {
+        epic.ifPresent(value -> this.epic = value); // IF an epic is provided we then inject it
+        return this;
+    }
+
+    public UserStoryBuilder productBacklog(ProductBacklog productBacklog) {
+        this.productBacklog = productBacklog;
+        return this;
+    }
+
+    public UserStoryBuilder sprintBacklog(SprintBacklog sprintBacklog) {
+        this.sprintBacklog = sprintBacklog;
+        return this;
+    }
+
+    public UserStoryBuilder tasks(List<Task> tasks) {
+        this.tasks = tasks;
+        return this;
+    }
 
     public UserStory build() {
         UserStory userStory = new UserStory();

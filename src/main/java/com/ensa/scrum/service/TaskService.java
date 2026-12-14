@@ -12,8 +12,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 
-import java.util.Optional;
-
 @Service
 @RequiredArgsConstructor
 public class TaskService implements ITaskService {

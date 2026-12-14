@@ -1,6 +1,7 @@
 package com.ensa.scrum.service;
 
 import com.ensa.scrum.dto.project.ProjectDto;
+import com.ensa.scrum.dto.project.ResponseProjectDto;
 import com.ensa.scrum.entity.Project;
 import com.ensa.scrum.mapper.ProjectMapper;
 import com.ensa.scrum.repository.ProjectRepository;
@@ -18,25 +19,29 @@ public class ProjectService implements IProjectService {
     private final ProjectRepository projectRepository;
     private final ProjectMapper mapper;
 
-    public List<ProjectDto> findAll(){
+    public List<ResponseProjectDto> findAll() {
         List<Project> projects = projectRepository.findAll();
 
         return projects.stream()
                 .map(mapper::toCreateProjectDto)
                 .toList();
-
-
     }
 
     @Override
     @Transactional
-    public ProjectDto createProject(ProjectDto projectDto) {
-        Project project =
-                Project.builder()
+    public ResponseProjectDto createProject(ProjectDto projectDto) {
+        Project project = Project.builder()
                 .name(projectDto.name())
                 .build();
 
         project = projectRepository.save(project);
+
+        return mapper.toCreateProjectDto(project);
+    }
+
+    public ResponseProjectDto get( Long projectId ){
+        Project project = projectRepository.findById(projectId)
+                .orElseThrow(() -> new IllegalArgumentException("Project Not Found!"));
 
         return mapper.toCreateProjectDto(project);
     }
