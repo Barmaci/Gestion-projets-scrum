@@ -9,6 +9,6 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "spring")
 public interface ProjectMapper {
     @Mapping(target = "id", source = "project.id")
-    ResponseProjectDto toCreateProjectDto(Project project);
+    ResponseProjectDto toResponseProjectDto(Project project);
 
 }

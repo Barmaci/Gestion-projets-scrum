@@ -46,7 +46,7 @@ public class ProductBacklogServiceTests {
                 .build();
         project.setId(projectId);
 
-        ResponseProductBacklogDto expected = new ResponseProductBacklogDto("Backlog Principal", "Mon Projet");
+        ResponseProductBacklogDto expected = new ResponseProductBacklogDto(1L, "Backlog Principal", "Mon Projet");
 
         when(projectRepository.findById(projectId)).thenReturn(Optional.of(project));
         when(productBacklogRepository.save(any(ProductBacklog.class))

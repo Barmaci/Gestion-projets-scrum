@@ -23,7 +23,7 @@ public class ProjectService implements IProjectService {
         List<Project> projects = projectRepository.findAll();
 
         return projects.stream()
-                .map(mapper::toCreateProjectDto)
+                .map(mapper::toResponseProjectDto)
                 .toList();
     }
 
@@ -36,13 +36,13 @@ public class ProjectService implements IProjectService {
 
         project = projectRepository.save(project);
 
-        return mapper.toCreateProjectDto(project);
+        return mapper.toResponseProjectDto(project);
     }
 
     public ResponseProjectDto get( Long projectId ){
         Project project = projectRepository.findById(projectId)
                 .orElseThrow(() -> new IllegalArgumentException("Project Not Found!"));
 
-        return mapper.toCreateProjectDto(project);
+        return mapper.toResponseProjectDto(project);
     }
 }

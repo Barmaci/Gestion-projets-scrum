@@ -37,7 +37,7 @@ public class ProjectServiceTests {
 
         when(projectRepository.save(any(Project.class)))
                 .thenAnswer(inv -> inv.getArgument(0));
-        when(mapper.toCreateProjectDto(any(Project.class))).thenReturn(expected);
+        when(mapper.toResponseProjectDto(any(Project.class))).thenReturn(expected);
 
         ResponseProjectDto result = projectService.createProject(dto);
 
