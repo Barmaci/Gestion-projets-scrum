@@ -1,13 +1,14 @@
 package com.ensa.scrum.service.contract;
 
-import com.ensa.scrum.dto.backlog.CreateProductBacklogDto;
-import com.ensa.scrum.dto.backlog.ResponseProductBacklogDto;
+import com.ensa.scrum.dto.productbacklog.RequestProductBacklogDto;
+import com.ensa.scrum.dto.productbacklog.ResponseProductBacklogDto;
 
 import java.util.List;
 
 public interface IProductBacklogService {
+    ResponseProductBacklogDto create(RequestProductBacklogDto dto);
 
-    public ResponseProductBacklogDto create(Long projectId, CreateProductBacklogDto dto);
-    public ResponseProductBacklogDto get(Long productBacklogId);
-    public List<ResponseProductBacklogDto> getAllForProject(Long projectId);
+    ResponseProductBacklogDto get(Long productBacklogId);
+
+    List<ResponseProductBacklogDto> getAllForProject(Long projectId);
 }

@@ -1,7 +1,6 @@
 package com.ensa.scrum.controller;
 
-import com.ensa.scrum.dto.backlog.CreateProductBacklogDto;
-import com.ensa.scrum.dto.backlog.ResponseProductBacklogDto;
+import com.ensa.scrum.dto.productbacklog.ResponseProductBacklogDto;
 import com.ensa.scrum.dto.project.ProjectDto;
 import com.ensa.scrum.dto.project.ResponseProjectDto;
 import com.ensa.scrum.service.contract.IProductBacklogService;
@@ -38,7 +37,7 @@ public class ProjectController {
     }
 
     @GetMapping("/{projectId}")
-    public ResponseEntity<ResponseProjectDto> get( @PathVariable Long projectId){
+    public ResponseEntity<ResponseProjectDto> get(@PathVariable Long projectId) {
         ResponseProjectDto dto = projectService.get(projectId);
 
         return ResponseEntity.ok(dto);
@@ -48,16 +47,5 @@ public class ProjectController {
     public ResponseEntity<List<ResponseProductBacklogDto>> getProductBacklogs(@PathVariable Long projectId) {
         return ResponseEntity.ok(productBacklogService.getAllForProject(projectId));
     }
-
-    @PostMapping("/{projectId}/product-backlogs")
-    public ResponseEntity<ResponseProductBacklogDto> createProductBacklog(
-            @PathVariable Long projectId,
-            @Valid @RequestBody CreateProductBacklogDto dto,
-            HttpServletRequest request) {
-        ResponseProductBacklogDto created = productBacklogService.create(projectId, dto);
-
-        return ResponseEntity.created(
-                URI.create(request.getRequestURL().toString() + "/" + created.id())
-        ).body(created);
-    }
 }
+

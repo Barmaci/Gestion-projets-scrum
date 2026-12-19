@@ -1,13 +1,11 @@
 package com.ensa.scrum.entity.builders;
 
 import com.ensa.scrum.entity.Epic;
-import com.ensa.scrum.entity.ProductBacklog;
 import com.ensa.scrum.entity.SprintBacklog;
 import com.ensa.scrum.entity.Task;
 import com.ensa.scrum.entity.UserStory;
 
 import java.util.List;
-import java.util.Optional;
 
 public class UserStoryBuilder {
     private String title;
@@ -15,7 +13,6 @@ public class UserStoryBuilder {
     private Integer priority;
     private String status;
     private Epic epic;
-    private ProductBacklog productBacklog;
     private SprintBacklog sprintBacklog;
     private List<Task> tasks;
 
@@ -39,13 +36,8 @@ public class UserStoryBuilder {
         return this;
     }
 
-    public UserStoryBuilder epic(Optional<Epic> epic) {
-        epic.ifPresent(value -> this.epic = value); // IF an epic is provided we then inject it
-        return this;
-    }
-
-    public UserStoryBuilder productBacklog(ProductBacklog productBacklog) {
-        this.productBacklog = productBacklog;
+    public UserStoryBuilder epic(Epic epic) {
+        this.epic = epic;
         return this;
     }
 
@@ -66,7 +58,6 @@ public class UserStoryBuilder {
         userStory.setPriority(priority);
         userStory.setStatus(status);
         userStory.setEpic(epic);
-        userStory.setProductBacklog(productBacklog);
         userStory.setSprintBacklog(sprintBacklog);
         userStory.setTasks(tasks);
         return userStory;

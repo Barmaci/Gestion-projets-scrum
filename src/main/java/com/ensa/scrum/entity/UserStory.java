@@ -13,24 +13,20 @@ import java.util.List;
 @Setter
 public class UserStory {
     @Id
-    @GeneratedValue( strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String title;
 
     private String description;
 
-    private Integer priority; // ??
+    private Integer priority;
 
-    private String status; // ??
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "epic_id")
-    private Epic epic;
+    private String status;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "product_backlog_id", nullable = false)
-    private ProductBacklog productBacklog;
+    @JoinColumn(name = "epic_id", nullable = false)
+    private Epic epic;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sprint_backlog_id")

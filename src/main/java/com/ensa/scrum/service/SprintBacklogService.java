@@ -10,8 +10,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 
-import java.util.Optional;
-
 @Service
 @RequiredArgsConstructor
 public class SprintBacklogService implements ISprintBacklogService {
@@ -39,12 +37,17 @@ public class SprintBacklogService implements ISprintBacklogService {
         UserStory userStory = userStoryRepository.findById(userStoryId)
                 .orElseThrow(() -> new IllegalArgumentException("User story not found"));
 
-        // We don't remove a user story that still has tasks
-        Optional.of(taskRepository.existsByUserStoryId(userStoryId))
-                .filter(Boolean.FALSE::equals)
-                .orElseThrow(() -> new IllegalStateException(
-                        "A user story with tasks cannot leave its sprint backlog"));
+        if (userStory.getSprintBacklog() == null
+                || !sprintBacklogId.equals(userStory.getSprintBacklog().getId())) {
+            throw new IllegalArgumentException("User story is not assigned to this sprint backlog");
+        }
+
+        if (taskRepository.existsByUserStoryId(userStoryId)) {
+            throw new IllegalStateException(
+                    "A user story with tasks cannot leave its sprint backlog");
+        }
 
         userStoryRepository.unassignFromSprint(userStory.getId());
     }
 }
+

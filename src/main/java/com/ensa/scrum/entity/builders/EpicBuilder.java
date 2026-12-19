@@ -14,6 +14,7 @@ public class EpicBuilder {
     private String title;
     private String description;
     private ProductBacklog productBacklog;
+    private Boolean defaultEpic;
     private List<UserStory> userStories = new ArrayList<>();
 
 
@@ -42,6 +43,11 @@ public class EpicBuilder {
         return this;
     }
 
+    public EpicBuilder defaultEpic(Boolean bool){
+        this.defaultEpic = bool;
+        return this;
+    }
+
     public Epic build() {
         Epic epic = new Epic();
         epic.setId(id);
@@ -49,6 +55,7 @@ public class EpicBuilder {
         epic.setDescription(description);
         epic.setProductBacklog(productBacklog);
         epic.setUserStories(userStories);
+        epic.setDefaultEpic(defaultEpic);
         return epic;
     }
 }

@@ -5,6 +5,8 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.List;
+
 @Entity
 @Table(name = "project")
 @Getter
@@ -16,12 +18,10 @@ public class Project {
 
     private String name;
 
-    @OneToOne(mappedBy = "project")
-    private ProductBacklog productBacklog;
+    @OneToMany(mappedBy = "project", fetch = FetchType.LAZY)
+    private List<ProductBacklog> productBacklogs;
 
-
-    // Builder
-    public static ProjectBuilder builder(){
-        return  new ProjectBuilder();
+    public static ProjectBuilder builder() {
+        return new ProjectBuilder();
     }
 }

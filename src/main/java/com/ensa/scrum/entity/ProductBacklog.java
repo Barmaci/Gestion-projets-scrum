@@ -18,19 +18,14 @@ public class ProductBacklog {
 
     private String name;
 
-    @OneToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "project_id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "project_id", nullable = false)
     private Project project;
 
     @OneToMany(mappedBy = "productBacklog", fetch = FetchType.LAZY)
     private List<Epic> epics;
 
-    @OneToMany(mappedBy = "productBacklog", fetch = FetchType.LAZY)
-    private List<UserStory> userStories;
-
-
-    // Builder
-    public static ProductBacklogBuilder builder(){
+    public static ProductBacklogBuilder builder() {
         return new ProductBacklogBuilder();
     }
 }

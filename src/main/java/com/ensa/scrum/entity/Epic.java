@@ -20,6 +20,9 @@ public class Epic {
 
     private String description;
 
+    @Column(nullable = false)
+    private Boolean defaultEpic = false;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "product_backlog_id", nullable = false)
     private ProductBacklog productBacklog;
@@ -27,9 +30,8 @@ public class Epic {
     @OneToMany(mappedBy = "epic", fetch = FetchType.LAZY)
     private List<UserStory> userStories;
 
-
-    // Builder
-    public static EpicBuilder builder(){
+    public static EpicBuilder builder() {
         return new EpicBuilder();
     }
 }
+

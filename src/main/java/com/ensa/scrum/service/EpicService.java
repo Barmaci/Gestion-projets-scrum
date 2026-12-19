@@ -32,6 +32,7 @@ public class EpicService implements IEpicService {
                 .title(dto.title())
                 .description(dto.description())
                 .productBacklog(productBacklog)
+                .defaultEpic(false)
                 .build();
 
         return mapper.toResponseEpicDto(epicRepository.save(epic));

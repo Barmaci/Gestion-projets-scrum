@@ -1,10 +1,12 @@
 package com.ensa.scrum;
 
-import com.ensa.scrum.dto.backlog.CreateProductBacklogDto;
-import com.ensa.scrum.dto.backlog.ResponseProductBacklogDto;
+import com.ensa.scrum.dto.productbacklog.RequestProductBacklogDto;
+import com.ensa.scrum.dto.productbacklog.ResponseProductBacklogDto;
+import com.ensa.scrum.entity.Epic;
 import com.ensa.scrum.entity.ProductBacklog;
 import com.ensa.scrum.entity.Project;
 import com.ensa.scrum.mapper.ProductBacklogMapper;
+import com.ensa.scrum.repository.EpicRepository;
 import com.ensa.scrum.repository.ProductBacklogRepository;
 import com.ensa.scrum.repository.ProjectRepository;
 import com.ensa.scrum.service.ProductBacklogService;
@@ -14,12 +16,10 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
-
 import java.util.Optional;
 
-import static org.mockito.Mockito.when;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class ProductBacklogServiceTests {
@@ -28,7 +28,8 @@ public class ProductBacklogServiceTests {
     ProductBacklogRepository productBacklogRepository;
     @Mock
     ProjectRepository projectRepository;
-
+    @Mock
+    EpicRepository epicRepository;
     @Mock
     ProductBacklogMapper mapper;
 
@@ -37,9 +38,8 @@ public class ProductBacklogServiceTests {
 
     @Test
     void createBacklogWithExistingProjectAndDto() {
-        // Arrange
         Long projectId = 1L;
-        CreateProductBacklogDto dto = new CreateProductBacklogDto("Backlog Principal");
+        RequestProductBacklogDto dto = new RequestProductBacklogDto("Backlog Principal", projectId);
 
         Project project = Project.builder()
                 .name("Mon Projet")
@@ -49,17 +49,16 @@ public class ProductBacklogServiceTests {
         ResponseProductBacklogDto expected = new ResponseProductBacklogDto(1L, "Backlog Principal", "Mon Projet");
 
         when(projectRepository.findById(projectId)).thenReturn(Optional.of(project));
-        when(productBacklogRepository.save(any(ProductBacklog.class))
-        ).thenAnswer(inv -> inv.getArgument(0));
-
+        when(productBacklogRepository.save(any(ProductBacklog.class)))
+                .thenAnswer(inv -> inv.getArgument(0));
+        when(epicRepository.save(any(Epic.class))).thenAnswer(inv -> inv.getArgument(0));
         when(mapper.toResponseProductBacklogDto(any(ProductBacklog.class))).thenReturn(expected);
 
-        // Act
-        ResponseProductBacklogDto result = service.create(projectId, dto);
+        ResponseProductBacklogDto result = service.create(dto);
 
-        // Assert
         assertNotNull(result);
         assertEquals("Backlog Principal", result.name());
         assertEquals("Mon Projet", result.projectName());
+        verify(epicRepository).save(any(Epic.class));
     }
 }
