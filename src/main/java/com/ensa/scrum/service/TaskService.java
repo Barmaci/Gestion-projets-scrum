@@ -12,6 +12,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class TaskService implements ITaskService {
@@ -19,6 +21,11 @@ public class TaskService implements ITaskService {
     private final UserStoryRepository userStoryRepository;
     private final TaskMapper mapper;
 
+    public List<ResponseTaskDto> getAll(Long userStoryId) {
+        List<Task> tasks = taskRepository.findByUserStoryId(userStoryId);
+
+        return tasks.stream().map(mapper::toResponseTaskDto).toList();
+    }
 
     @Override
     @Transactional

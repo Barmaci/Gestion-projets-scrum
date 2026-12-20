@@ -6,13 +6,10 @@ import com.ensa.scrum.service.contract.ITaskService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
+import java.util.List;
 
 @RestController
 @RequestMapping("/user-stories/{userStoryId}/tasks")
@@ -30,5 +27,10 @@ public class TaskController {
         return ResponseEntity.created(
                 URI.create("/user-stories/" + userStoryId + "/tasks/" + created.id())
         ).body(created);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<ResponseTaskDto>> findAll(@PathVariable Long userStoryId){
+        return ResponseEntity.ok(taskService.getAll(userStoryId));
     }
 }
