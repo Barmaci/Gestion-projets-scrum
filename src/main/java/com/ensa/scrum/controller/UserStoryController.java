@@ -39,4 +39,29 @@ public class UserStoryController {
                         + "/user-stories/" + created.id())
         ).body(created);
     }
+    @PatchMapping("/{userStoryId}/in-progress")
+    public ResponseEntity<ResponseUserStoryDto> startProgress(@PathVariable Long userStoryId) {
+        return ResponseEntity.ok(userStoryService.startProgress(userStoryId));
+    }
+
+    @PatchMapping("/{userStoryId}/blocked")
+    public ResponseEntity<ResponseUserStoryDto> block(@PathVariable Long userStoryId) {
+        return ResponseEntity.ok(userStoryService.block(userStoryId));
+    }
+
+    @PatchMapping("/{userStoryId}/in-test")
+    public ResponseEntity<ResponseUserStoryDto> sendToTest(@PathVariable Long userStoryId) {
+        return ResponseEntity.ok(userStoryService.sendToTest(userStoryId));
+    }
+
+    @PatchMapping("/{userStoryId}/tested")
+    public ResponseEntity<ResponseUserStoryDto> markTested(@PathVariable Long userStoryId) {
+        return ResponseEntity.ok(userStoryService.markTested(userStoryId));
+    }
+
+    @PatchMapping("/{userStoryId}/done")
+    public ResponseEntity<ResponseUserStoryDto> complete(@PathVariable Long userStoryId) {
+        return ResponseEntity.ok(userStoryService.complete(userStoryId));
+    }
+
 }

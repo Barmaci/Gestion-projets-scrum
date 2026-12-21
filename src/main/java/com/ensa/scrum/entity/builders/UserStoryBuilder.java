@@ -1,9 +1,7 @@
 package com.ensa.scrum.entity.builders;
 
-import com.ensa.scrum.entity.Epic;
-import com.ensa.scrum.entity.SprintBacklog;
-import com.ensa.scrum.entity.Task;
-import com.ensa.scrum.entity.UserStory;
+import com.ensa.scrum.entity.*;
+
 
 import java.util.List;
 
@@ -11,7 +9,7 @@ public class UserStoryBuilder {
     private String title;
     private String description;
     private Integer priority;
-    private String status;
+    private UserStoryStatus status;
     private Epic epic;
     private SprintBacklog sprintBacklog;
     private List<Task> tasks;
@@ -31,7 +29,7 @@ public class UserStoryBuilder {
         return this;
     }
 
-    public UserStoryBuilder status(String status) {
+    public UserStoryBuilder status(UserStoryStatus status) {// changé
         this.status = status;
         return this;
     }
@@ -40,6 +38,7 @@ public class UserStoryBuilder {
         this.epic = epic;
         return this;
     }
+
 
     public UserStoryBuilder sprintBacklog(SprintBacklog sprintBacklog) {
         this.sprintBacklog = sprintBacklog;

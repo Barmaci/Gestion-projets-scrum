@@ -22,11 +22,14 @@ public class UserStory {
 
     private Integer priority;
 
-    private String status;
+    @Enumerated(EnumType.STRING)
+    private UserStoryStatus status;//changé
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "epic_id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY,optional = false)
+    @JoinColumn(name = "epic_id",nullable = false)
     private Epic epic;
+
+
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sprint_backlog_id")
