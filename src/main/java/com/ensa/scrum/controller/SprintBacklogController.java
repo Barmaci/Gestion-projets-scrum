@@ -2,6 +2,7 @@ package com.ensa.scrum.controller;
 
 import com.ensa.scrum.dto.sprint.CreateSprintDto;
 import com.ensa.scrum.dto.sprint.ResponseSprintDto;
+import com.ensa.scrum.dto.userstory.ResponseUserStoryDto;
 import com.ensa.scrum.service.contract.ISprintBacklogService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -43,6 +44,14 @@ public class SprintBacklogController {
             @PathVariable Long projectId,
             @PathVariable Long sprintId) {
         return ResponseEntity.ok(sprintBacklogService.get(projectId, sprintId));
+    }
+
+    @GetMapping("/{sprintId}/user-stories")
+    @PreAuthorize("@projectAuthorizationService.isMember(authentication.principal.id, #projectId)")
+    public ResponseEntity<List<ResponseUserStoryDto>> getUserStories(
+            @PathVariable Long projectId,
+            @PathVariable Long sprintId) {
+        return ResponseEntity.ok(sprintBacklogService.getUserStories(projectId, sprintId));
     }
 
     @PutMapping("/{sprintId}")

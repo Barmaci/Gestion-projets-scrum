@@ -2,6 +2,7 @@ package com.ensa.scrum.service;
 
 import com.ensa.scrum.dto.sprint.CreateSprintDto;
 import com.ensa.scrum.dto.sprint.ResponseSprintDto;
+import com.ensa.scrum.dto.userstory.ResponseUserStoryDto;
 import com.ensa.scrum.entity.Project;
 import com.ensa.scrum.entity.SprintBacklog;
 import com.ensa.scrum.entity.UserStory;
@@ -9,6 +10,7 @@ import com.ensa.scrum.repository.SprintBacklogRepository;
 import com.ensa.scrum.repository.TaskRepository;
 import com.ensa.scrum.repository.ProjectRepository;
 import com.ensa.scrum.mapper.SprintBacklogMapper;
+import com.ensa.scrum.mapper.UserStoryMapper;
 import com.ensa.scrum.repository.UserStoryRepository;
 import com.ensa.scrum.service.contract.ISprintBacklogService;
 import org.springframework.stereotype.Service;
@@ -26,6 +28,7 @@ public class SprintBacklogService implements ISprintBacklogService {
     private final TaskRepository taskRepository;
     private final ProjectRepository projectRepository;
     private final SprintBacklogMapper mapper;
+    private final UserStoryMapper userStoryMapper;
 
 
     // Creates a new resource.
@@ -67,6 +70,18 @@ public class SprintBacklogService implements ISprintBacklogService {
     public ResponseSprintDto get(Long projectId, Long sprintBacklogId) {
         SprintBacklog sprint = requireSprintInProject(projectId, sprintBacklogId);
         return mapper.toResponseSprintDto(sprint);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public java.util.List<ResponseUserStoryDto> getUserStories(
+            Long projectId, Long sprintBacklogId) {
+        requireSprintInProject(projectId, sprintBacklogId);
+        return userStoryRepository
+                .findBySprintBacklog_IdAndSprintBacklog_Project_Id(sprintBacklogId, projectId)
+                .stream()
+                .map(userStoryMapper::toResponseUserStoryDto)
+                .toList();
     }
 
     // Updates an existing resource.

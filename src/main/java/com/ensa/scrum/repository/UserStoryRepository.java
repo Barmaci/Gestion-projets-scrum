@@ -13,6 +13,9 @@ public interface UserStoryRepository extends CrudRepository<UserStory, Long> {
 
     List<UserStory> findBySprintBacklogId(Long sprintBacklogId);
 
+    List<UserStory> findBySprintBacklog_IdAndSprintBacklog_Project_Id(
+            Long sprintBacklogId, Long projectId);
+
     @Modifying
     @Query("update UserStory u set u.sprintBacklog = null where u.id = :userStoryId")
     void unassignFromSprint(@Param("userStoryId") Long userStoryId);
