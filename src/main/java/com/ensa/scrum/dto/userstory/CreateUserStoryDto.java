@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Positive;
 public record CreateUserStoryDto(
         @NotBlank String title,
         @NotBlank String description,
-        @Positive Integer priority
+        @Positive Integer priority,
+        String acceptanceCriteria
 ) {
 }

@@ -17,6 +17,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.Optional;
+// Service for user registration and login.
+
 @Service
 @RequiredArgsConstructor
 public class AuthService {
@@ -26,10 +29,12 @@ public class AuthService {
     private final AuthUserServiceDetails userDetailsService;
     private final JwtService jwtService;
 
+    // Registers a new user.
     public AuthResponse register(RegisterRequest request) {
-        if (userRepository.existsByEmail(request.email())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Email is already registered");
-        }
+        Optional.of(request.email())
+                .filter(email -> !userRepository.existsByEmail(email))
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.CONFLICT, "Email is already registered"));
 
         User user = new User();
         user.setName(request.name());
@@ -40,6 +45,7 @@ public class AuthService {
         return new AuthResponse(jwtService.generateToken(userDetailsService.loadUserByUsername(request.email())));
     }
 
+    // Authenticates a user and returns an access token.
     public AuthResponse login(LoginRequest request) {
         Authentication authentication;
         try {

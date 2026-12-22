@@ -9,6 +9,7 @@ public class UserStoryBuilder {
     private String title;
     private String description;
     private Integer priority;
+    private String acceptanceCriteria;
     private UserStoryStatus status;
     private Epic epic;
     private SprintBacklog sprintBacklog;
@@ -26,6 +27,11 @@ public class UserStoryBuilder {
 
     public UserStoryBuilder priority(Integer priority) {
         this.priority = priority;
+        return this;
+    }
+
+    public UserStoryBuilder acceptanceCriteria(String acceptanceCriteria) {
+        this.acceptanceCriteria = acceptanceCriteria;
         return this;
     }
 
@@ -55,6 +61,7 @@ public class UserStoryBuilder {
         userStory.setTitle(title);
         userStory.setDescription(description);
         userStory.setPriority(priority);
+        userStory.setAcceptanceCriteria(acceptanceCriteria);
         userStory.setStatus(status);
         userStory.setEpic(epic);
         userStory.setSprintBacklog(sprintBacklog);

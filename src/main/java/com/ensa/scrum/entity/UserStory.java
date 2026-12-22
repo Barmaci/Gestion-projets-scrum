@@ -22,8 +22,11 @@ public class UserStory {
 
     private Integer priority;
 
+    @Column(length = 4000)
+    private String acceptanceCriteria = "";
+
     @Enumerated(EnumType.STRING)
-    private UserStoryStatus status;//changé
+    private UserStoryStatus status;
 
     @ManyToOne(fetch = FetchType.LAZY,optional = false)
     @JoinColumn(name = "epic_id",nullable = false)

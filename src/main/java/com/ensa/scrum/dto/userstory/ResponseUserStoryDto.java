@@ -7,6 +7,7 @@ public record ResponseUserStoryDto(
         String title,
         String description,
         Integer priority,
+        String acceptanceCriteria,
         UserStoryStatus status,
         Long epicId,
         Long productBacklogId,
