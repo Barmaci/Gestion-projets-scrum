@@ -94,10 +94,12 @@ public class ProductBacklogService implements IProductBacklogService {
     public void delete(Long productBacklogId) {
         ProductBacklog backlog = productBacklogRepository.findById(productBacklogId)
                 .orElseThrow(() -> new IllegalArgumentException("Product backlog not found"));
+
         Optional.of(epicRepository.countByProductBacklogId(productBacklogId))
                 .filter(count -> count == 0)
                 .orElseThrow(() -> new IllegalStateException(
                         "A Product Backlog with Epics cannot be deleted"));
+
         productBacklogRepository.delete(backlog);
     }
 }

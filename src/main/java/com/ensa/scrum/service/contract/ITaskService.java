@@ -17,5 +17,9 @@ public interface ITaskService {
 
     ResponseTaskDto changeStatus(Long userStoryId, Long taskId, TaskStatus status);
 
+    ResponseTaskDto assignUser(Long userStoryId, Long taskId, Long assigneeId);
+
+    ResponseTaskDto unassignUser(Long userStoryId, Long taskId);
+
     void delete(Long userStoryId, Long taskId);
 }

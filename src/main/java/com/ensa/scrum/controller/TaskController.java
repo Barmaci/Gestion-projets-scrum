@@ -66,6 +66,23 @@ public class TaskController {
         return ResponseEntity.ok(taskService.changeStatus(userStoryId, taskId, status));
     }
 
+    @PatchMapping("/{taskId}/assignee/{assigneeId}")
+    @PreAuthorize("@projectAuthorizationService.hasRoleForUserStory(authentication.principal.id, #userStoryId, T(com.ensa.scrum.entity.ProjectRole).DEVELOPER)")
+    public ResponseEntity<ResponseTaskDto> assignUser(
+            @PathVariable Long userStoryId,
+            @PathVariable Long taskId,
+            @PathVariable Long assigneeId) {
+        return ResponseEntity.ok(taskService.assignUser(userStoryId, taskId, assigneeId));
+    }
+
+    @DeleteMapping("/{taskId}/assignee")
+    @PreAuthorize("@projectAuthorizationService.hasRoleForUserStory(authentication.principal.id, #userStoryId, T(com.ensa.scrum.entity.ProjectRole).DEVELOPER)")
+    public ResponseEntity<ResponseTaskDto> unassignUser(
+            @PathVariable Long userStoryId,
+            @PathVariable Long taskId) {
+        return ResponseEntity.ok(taskService.unassignUser(userStoryId, taskId));
+    }
+
     @DeleteMapping("/{taskId}")
     @PreAuthorize("@projectAuthorizationService.hasRoleForUserStory(authentication.principal.id, #userStoryId, T(com.ensa.scrum.entity.ProjectRole).SCRUM_MASTER)")
     public ResponseEntity<Void> delete(

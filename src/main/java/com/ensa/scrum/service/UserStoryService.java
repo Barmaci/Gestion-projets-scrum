@@ -1,6 +1,7 @@
 package com.ensa.scrum.service;
 
 import com.ensa.scrum.dto.userstory.CreateUserStoryDto;
+import com.ensa.scrum.audit.Audited;
 import com.ensa.scrum.dto.userstory.ResponseUserStoryDto;
 import com.ensa.scrum.entity.Epic;
 import com.ensa.scrum.entity.UserStory;
@@ -83,6 +84,7 @@ public class UserStoryService implements IUserStoryService {
     // Moves a User Story to in-progress status.
     @Override
     @Transactional
+    @Audited(action = "USER_STORY_STATUS_CHANGE", resourceIdArgIndex = 0)
     public ResponseUserStoryDto startProgress(Long userStoryId) {
         return changeStatus(userStoryId, UserStoryStatus.IN_PROGRESS);
     }
@@ -90,6 +92,7 @@ public class UserStoryService implements IUserStoryService {
     // Moves a User Story to blocked status.
     @Override
     @Transactional
+    @Audited(action = "USER_STORY_STATUS_CHANGE", resourceIdArgIndex = 0)
     public ResponseUserStoryDto block(Long userStoryId) {
         return changeStatus(userStoryId, UserStoryStatus.BLOCKED);
     }
@@ -97,6 +100,7 @@ public class UserStoryService implements IUserStoryService {
     // Moves a User Story to in-test status.
     @Override
     @Transactional
+    @Audited(action = "USER_STORY_STATUS_CHANGE", resourceIdArgIndex = 0)
     public ResponseUserStoryDto sendToTest(Long userStoryId) {
         return changeStatus(userStoryId, UserStoryStatus.IN_TEST);
     }
@@ -104,6 +108,7 @@ public class UserStoryService implements IUserStoryService {
     // Moves a User Story to tested status.
     @Override
     @Transactional
+    @Audited(action = "USER_STORY_STATUS_CHANGE", resourceIdArgIndex = 0)
     public ResponseUserStoryDto markTested(Long userStoryId) {
         return changeStatus(userStoryId, UserStoryStatus.TESTED);
     }
@@ -111,6 +116,7 @@ public class UserStoryService implements IUserStoryService {
     // Moves a User Story to done status.
     @Override
     @Transactional
+    @Audited(action = "USER_STORY_STATUS_CHANGE", resourceIdArgIndex = 0)
     public ResponseUserStoryDto complete(Long userStoryId) {
         return changeStatus(userStoryId, UserStoryStatus.DONE);
     }

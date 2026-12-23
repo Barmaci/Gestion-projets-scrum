@@ -8,6 +8,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
 import java.util.LinkedHashMap;
@@ -68,6 +69,23 @@ public class GlobalExceptionHandler {
             HttpMessageNotReadableException exception, HttpServletRequest request) {
         return build(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR",
                 "Request body contains invalid or malformed values", request, null);
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<ApiError> handleResponseStatus(
+            ResponseStatusException exception, HttpServletRequest request) {
+        HttpStatus status = HttpStatus.valueOf(exception.getStatusCode().value());
+        String code = switch (status) {
+            case CONFLICT -> "DUPLICATE_RESOURCE";
+            case UNAUTHORIZED -> "INVALID_CREDENTIALS";
+            case FORBIDDEN -> "FORBIDDEN";
+            case NOT_FOUND -> "RESOURCE_NOT_FOUND";
+            default -> "REQUEST_FAILED";
+        };
+        String message = exception.getReason() != null
+                ? exception.getReason()
+                : "Request failed";
+        return build(status, code, message, request, null);
     }
 
     @ExceptionHandler(Exception.class)

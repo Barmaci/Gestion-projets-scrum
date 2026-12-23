@@ -5,6 +5,7 @@ import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.AfterThrowing;
 import org.aspectj.lang.annotation.Aspect;
 import org.springframework.stereotype.Component;
+import org.springframework.web.server.ResponseStatusException;
 
 @Aspect
 @Component
@@ -17,8 +18,11 @@ public class ExceptionLoggingAspect {
             throwing = "exception"
     )
     public void logThrownException(JoinPoint joinPoint, Throwable exception) {
-        String method = joinPoint.getSignature().toShortString();
+        if (exception instanceof ResponseStatusException) {
+            return;
+        }
 
+        String method = joinPoint.getSignature().toShortString();
         log.error("Unexpected exception in {}", method, exception);
     }
 }

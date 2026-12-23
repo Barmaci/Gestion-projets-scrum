@@ -28,9 +28,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         String header = request.getHeader(HttpHeaders.AUTHORIZATION);
 
-        if (header != null && header.startsWith("Bearer ")
+        if (header != null
+                && header.regionMatches(true, 0, "Bearer ", 0, 7)
                 && SecurityContextHolder.getContext().getAuthentication() == null) {
-            String token = header.substring(7);
+            String token = header.substring(7).trim();
+            if (token.isEmpty() || token.chars().anyMatch(Character::isWhitespace)) {
+                SecurityContextHolder.clearContext();
+                filterChain.doFilter(request, response);
+                return;
+            }
             try {
                 String username = jwtService.extractUsername(token);
                 UserDetails user = userDetailsService.loadUserByUsername(username);

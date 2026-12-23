@@ -1,5 +1,6 @@
 package com.ensa.scrum.auth.service;
 
+import com.ensa.scrum.audit.Audited;
 import com.ensa.scrum.auth.AuthUserServiceDetails;
 import com.ensa.scrum.auth.dto.AuthResponse;
 import com.ensa.scrum.auth.dto.LoginRequest;
@@ -46,6 +47,7 @@ public class AuthService {
     }
 
     // Authenticates a user and returns an access token.
+    @Audited(action = "LOGIN")
     public AuthResponse login(LoginRequest request) {
         Authentication authentication;
         try {

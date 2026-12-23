@@ -44,6 +44,7 @@ public class ProjectController {
 
     // Returns one resource for the given identifiers.
     @GetMapping("/{projectId}")
+    @PreAuthorize("@projectAuthorizationService.isMember(authentication.principal.id, #projectId)")
     public ResponseEntity<ResponseProjectDto> get(@PathVariable Long projectId) {
         ResponseProjectDto dto = projectService.get(projectId);
 
@@ -68,7 +69,7 @@ public class ProjectController {
     // Deletes an existing resource.
     @DeleteMapping("/{projectId}")
     @PreAuthorize("@projectAuthorizationService.hasRole(authentication.principal.id, #projectId, T(com.ensa.scrum.entity.ProjectRole).PRODUCT_OWNER)")
-    public ResponseEntity deleteProject(@PathVariable Long projectId){
+    public ResponseEntity<Void> deleteProject(@PathVariable Long projectId){
         projectService.delete(projectId);
         return ResponseEntity.noContent().build();
     }
